@@ -10,14 +10,17 @@ public:
             string temp = strs[i];
             sort(temp.begin(),temp.end());
        
-            if(mp.find(temp)!=mp.end()){
-                mp[temp].push_back(strs[i]);
-            }
-            else{
-                vector<string> ans;
-                ans.push_back(strs[i]);
-                mp[temp]=ans;
-            }
+            // if(mp.find(temp)!=mp.end()){
+            //     mp[temp].push_back(strs[i]);
+            // }
+            // else{
+            //     vector<string> ans;
+            //     ans.push_back(strs[i]);
+            //     mp[temp]=ans;
+            // }
+
+            mp[temp].push_back(strs[i]);
+
         }
         vector<vector<string>> Final;
         for(auto &it : mp){
