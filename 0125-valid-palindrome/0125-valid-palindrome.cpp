@@ -1,29 +1,28 @@
 class Solution {
 public:
     bool isPalindrome(string s) {
-        int n=s.size();
-        string temp="";
-        for(int i=0;i<n;i++){
-            if(s[i]>='a' && s[i]<='z'){
-                 temp+=s[i];
+        int n = s.size();
+        for (int i = 0; i < n; i++) {
+            if (isupper(s[i])) {
+                s[i] += 32;
             }
-            if(s[i]>='A' && s[i]<='Z'){
-                s[i]+=32;
-                temp+=s[i];
-            }
-            if(s[i]>='0' && s[i]<='9'){
-                temp+=s[i];
-            }
-            
         }
-        int a=0;
-        int b=temp.size()-1;
-        while(a<b){
-            if(temp[a]!=temp[b]){
+        int i = 0;
+        int j = n - 1;
+        while (i < j) {
+            if(isalnum(s[i]) && isalnum(s[j]) && s[i]!=s[j]){
                 return false;
             }
-            a++;
-            b--;
+            else if(!isalnum(s[i])){
+                i++;
+            }
+            else if(!isalnum(s[j])){
+                j--;
+            }
+            else{
+                i++;
+                j--;
+            }
         }
         return true;
     }
