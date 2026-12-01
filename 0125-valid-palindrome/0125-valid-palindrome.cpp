@@ -1,39 +1,30 @@
 class Solution {
 public:
-
-string ValidString(string &s){
-    string ans="";
-    for(int i=0;i<s.size();i++){
-        if(s[i]>='A' && s[i]<='Z'){
-             s[i]+=32;
-             ans+=s[i];
-        }
-        else if(s[i]>='a' && s[i]<='z')
-            {
-            ans+=s[i];
-        }
-        else if(s[i]>='0' && s[i]<='9')
-            {
-            ans+=s[i];
-        }
-        else{
-            continue;
-        }
-    }
-    return ans;
-}
-bool checkPalindrome(string &ans, int n){
-    for(int i=0;i<n/2;i++){
-        if(ans[i]!=ans[n-i-1]){
-            return false;
-        }
-    }
-    return true;
-}
-
     bool isPalindrome(string s) {
-        string ans=ValidString(s);
-        int n=ans.size();
-        return checkPalindrome(ans,n);
+        int n=s.size();
+        string temp="";
+        for(int i=0;i<n;i++){
+            if(s[i]>='a' && s[i]<='z'){
+                 temp+=s[i];
+            }
+            if(s[i]>='A' && s[i]<='Z'){
+                s[i]+=32;
+                temp+=s[i];
+            }
+            if(s[i]>='0' && s[i]<='9'){
+                temp+=s[i];
+            }
+            
+        }
+        int a=0;
+        int b=temp.size()-1;
+        while(a<b){
+            if(temp[a]!=temp[b]){
+                return false;
+            }
+            a++;
+            b--;
+        }
+        return true;
     }
 };
