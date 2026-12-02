@@ -1,29 +1,24 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        int n=s.size();
-        int left=0;
-        int size=0;
-        string ans="";
-        unordered_map<char,int> mp;
-        for(int right=0;right<n;right++){
-            if(mp.find(s[right])==mp.end()){
-                mp[s[right]]=right;
+        int n = s.size();
+        unordered_map<char, int> mp;
+        int maxSize = 0;
+        int j = 0;
+        for (int i = 0; i < n; i++) {
+            if (mp.find(s[i]) == mp.end()) {
+                mp[s[i]]++;
+            } else {
+                mp[s[i]]++;
+                while (mp[s[i]] > 1) {
+                    mp[s[j]]--;
+                    j++;
+                }
             }
-            else{
-            while(mp.find(s[right])!=mp.end()){
-                mp.erase(s[left]);
-                left++;
-            }
-            mp[s[right]]=right;
-            }
-            int curr=right-left+1;
-          if(curr>size){
-            size=curr;
-            ans=s.substr(left,size);
-          }
+            int curr = i - j + 1;
+            maxSize = max(curr, maxSize);
         }
-        cout<<ans;
-        return size;
+
+        return maxSize;
     }
 };
