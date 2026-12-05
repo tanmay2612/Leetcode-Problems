@@ -2,15 +2,15 @@ class Solution {
 public:
     int characterReplacement(string s, int k) {
         int n = s.size();
-        unordered_map<char, int> mp;
-        int maxFreq = 0;
         int i = 0;
         int j = 0;
+        int maxFreq = 0;
         int maxSize = 0;
+        unordered_map<char, int> mp;
         while (j < n) {
             mp[s[j]]++;
             maxFreq = max(maxFreq, mp[s[j]]);
-            while  (j - i + 1 - maxFreq > k) {
+            while (j - i + 1 - maxFreq > k) {
                 mp[s[i]]--;
                 i++;
             }
