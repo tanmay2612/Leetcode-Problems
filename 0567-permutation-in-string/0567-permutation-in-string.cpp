@@ -10,13 +10,6 @@ public:
         int i = 0;
         int j = n - 1;
         while (j < s2.size()) {
-            bool check = false;
-            for (int k = 0; k < n; k++) {
-                if (s2.find(s1[k]) != string::npos) {
-                    check = true;
-                }
-            }
-            if (check) {
                 for (int k = i; k <= j; k++) {
                     tp[s2[k]]++;
                 }
@@ -25,7 +18,6 @@ public:
                 } else {
                     tp.clear();
                 }
-            }
             i++;
             j++;
         }
