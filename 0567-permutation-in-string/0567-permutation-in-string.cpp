@@ -4,6 +4,7 @@ public:
         if (s1.size() > s2.size()) {
             return false;
         }
+        if (s1.empty()) return true;
         int n = s1.size();
         unordered_map<char, int> mp;
         for (int i = 0; i < n; i++) {
